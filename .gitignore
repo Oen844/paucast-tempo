@@ -13,3 +13,8 @@
 .externalNativeBuild
 .cxx
 /.idea/
+/dist
+*.apk
+*.jks
+*.keystore
+keystore.txt

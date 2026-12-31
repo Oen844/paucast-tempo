@@ -28,7 +28,18 @@ En GitHub → **Settings → Secrets and variables → Actions**, añade:
 
 Opcionalmente, en **Variables**, define `PAUCAST_SERVER_URL` y `PAUCAST_SERVER_NAME`.
 
-## Compilar y publicar en Paucast
+## Compilar en local con Docker (sin GitHub Actions)
+
+Si no quieres usar GitHub Actions ni instalar Android Studio/Java:
+
+```powershell
+# Genera el keystore si no existe, compila, firma, verifica y limpia todo al terminar (~4 GB recuperados)
+.\build-apk.ps1 -Cleanup
+```
+
+El script guarda `paucast-tempo.jks` y `keystore.txt` fuera de Git en `Desktop\paucast-android-keys\`. **Haz copia de seguridad de esa carpeta**: sin el keystore no podrás actualizar futuras versiones sobre la app instalada.
+
+## Compilar con GitHub Actions y publicar en Paucast
 
 1. Ve a **Actions → Build Paucast Tempo APK → Run workflow**.
 2. Descarga el artefacto `paucast-tempo-apk` (`PaucastMusic-tempo.apk` + `.sha256`).
