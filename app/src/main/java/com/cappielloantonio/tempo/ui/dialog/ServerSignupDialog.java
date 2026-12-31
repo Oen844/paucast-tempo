@@ -10,6 +10,7 @@ import androidx.annotation.NonNull;
 import androidx.fragment.app.DialogFragment;
 import androidx.lifecycle.ViewModelProvider;
 
+import com.cappielloantonio.tempo.BuildConfig;
 import com.cappielloantonio.tempo.R;
 import com.cappielloantonio.tempo.databinding.DialogServerSignupBinding;
 import com.cappielloantonio.tempo.model.Server;
@@ -77,7 +78,18 @@ public class ServerSignupDialog extends DialogFragment {
             }
         } else {
             loginViewModel.setServerToEdit(null);
+            prefillDefaultServer();
         }
+    }
+
+    private void prefillDefaultServer() {
+        if (TextUtils.isEmpty(bind.serverNameTextView.getText())) {
+            bind.serverNameTextView.setText(BuildConfig.DEFAULT_SERVER_NAME);
+        }
+        if (TextUtils.isEmpty(bind.serverTextView.getText()) && !TextUtils.isEmpty(BuildConfig.DEFAULT_SERVER_URL)) {
+            bind.serverTextView.setText(BuildConfig.DEFAULT_SERVER_URL);
+        }
+        bind.usernameTextView.requestFocus();
     }
 
     private void setButtonAction() {

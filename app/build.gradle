@@ -11,7 +11,13 @@ android {
         targetSdk 35
 
         versionCode 26
-        versionName '3.9.0'
+        versionName '3.9.0-paucast.1'
+
+        def paucastServerUrl = (project.findProperty('PAUCAST_SERVER_URL') ?: 'https://music.paucast.net').toString()
+        def paucastServerName = (project.findProperty('PAUCAST_SERVER_NAME') ?: 'Paucast Music').toString()
+        buildConfigField "String", "DEFAULT_SERVER_URL", "\"${paucastServerUrl}\""
+        buildConfigField "String", "DEFAULT_SERVER_NAME", "\"${paucastServerName}\""
+        buildConfigField "boolean", "ENABLE_GITHUB_UPDATER", "false"
 
         testInstrumentationRunner 'androidx.test.runner.AndroidJUnitRunner'
 
@@ -30,7 +36,7 @@ android {
     productFlavors {
         tempo {
             dimension = "default"
-            applicationId 'com.cappielloantonio.tempo'
+            applicationId 'net.paucast.tempo'
         }
 
         notquitemy {

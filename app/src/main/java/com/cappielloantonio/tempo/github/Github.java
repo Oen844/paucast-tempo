@@ -3,8 +3,8 @@ package com.cappielloantonio.tempo.github;
 import com.cappielloantonio.tempo.github.api.release.ReleaseClient;
 
 public class Github {
-    private static final String OWNER = "CappielloAntonio";
-    private static final String REPO = "Tempo";
+    private static final String OWNER = "Oen844";
+    private static final String REPO = "paucast-tempo";
     private ReleaseClient releaseClient;
 
     public ReleaseClient getReleaseClient() {

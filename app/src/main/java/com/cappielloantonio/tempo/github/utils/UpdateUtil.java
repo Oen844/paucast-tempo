@@ -6,7 +6,7 @@ import com.cappielloantonio.tempo.github.models.LatestRelease;
 public class UpdateUtil {
 
     public static boolean showUpdateDialog(LatestRelease release) {
-        if (release.getTagName() == null) return false;
+        if (!BuildConfig.ENABLE_GITHUB_UPDATER || release.getTagName() == null) return false;
 
         try {
             String[] local = BuildConfig.VERSION_NAME.split("\\.");
